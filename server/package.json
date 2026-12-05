@@ -6,10 +6,17 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "ai:smoke-test": "tsx src/scripts/geminiSmokeTest.ts",
+    "test:prompt": "tsx src/scripts/tutorPromptTest.ts",
+    "test:assessment": "tsx src/scripts/assessmentEngineTest.ts",
+    "test:session": "tsx src/scripts/tutorSessionTest.ts",
+    "test:security": "tsx src/scripts/securityAndScenarioTest.ts"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
     "express": "^4.21.2"
   },
   "devDependencies": {
