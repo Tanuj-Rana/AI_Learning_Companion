@@ -17,6 +17,9 @@ async function runSmokeTest() {
   } catch (error) {
     if (error instanceof GeminiServiceError) {
       console.error(`Smoke test failed [${error.code}]: ${error.message}`);
+      if (error.diagnostics) {
+        console.error('Diagnostics:', JSON.stringify(error.diagnostics));
+      }
     } else {
       console.error('Smoke test failed with an unexpected error.');
     }

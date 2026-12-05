@@ -15,6 +15,8 @@ export type AssessmentErrorCode =
   | 'INVALID_MODEL_OUTPUT'
   | 'PROVIDER_CONFIG_ERROR'
   | 'PROVIDER_RATE_LIMITED'
+  | 'PROVIDER_UNAVAILABLE'
+  | 'PROVIDER_NETWORK_ERROR'
   | 'PROVIDER_ERROR';
 
 export class AssessmentError extends Error {
@@ -325,14 +327,25 @@ function mapProviderFailure(error: unknown): AssessmentError {
     switch (error.code) {
       case 'MISSING_API_KEY':
       case 'INVALID_API_KEY':
+      case 'INVALID_REQUEST_CONFIG':
         return new AssessmentError(
           'PROVIDER_CONFIG_ERROR',
-          'AI tutor service is not properly configured.'
+          'AI tutor service or model is not properly configured.'
         );
       case 'RATE_LIMITED':
         return new AssessmentError(
           'PROVIDER_RATE_LIMITED',
           'AI tutor service is temporarily rate-limited. Please try again later.'
+        );
+      case 'PROVIDER_UNAVAILABLE':
+        return new AssessmentError(
+          'PROVIDER_UNAVAILABLE',
+          'AI tutor service is temporarily unavailable. Please try again shortly.'
+        );
+      case 'NETWORK_ERROR':
+        return new AssessmentError(
+          'PROVIDER_NETWORK_ERROR',
+          'Unable to reach the AI tutor service due to a network error.'
         );
       case 'EMPTY_RESPONSE':
         return new AssessmentError(

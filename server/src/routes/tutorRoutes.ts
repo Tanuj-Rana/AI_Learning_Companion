@@ -80,9 +80,11 @@ function mapRouteError(error: unknown, res: Response, next: NextFunction): void 
         res.status(429).json({ error: error.message, code: error.code });
         return;
       case 'PROVIDER_CONFIG_ERROR':
+      case 'PROVIDER_UNAVAILABLE':
         res.status(503).json({ error: error.message, code: error.code });
         return;
       case 'INVALID_MODEL_OUTPUT':
+      case 'PROVIDER_NETWORK_ERROR':
       case 'PROVIDER_ERROR':
         res.status(502).json({ error: error.message, code: error.code });
         return;

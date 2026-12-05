@@ -11,7 +11,8 @@
     "test:prompt": "tsx src/scripts/tutorPromptTest.ts",
     "test:assessment": "tsx src/scripts/assessmentEngineTest.ts",
     "test:session": "tsx src/scripts/tutorSessionTest.ts",
-    "test:security": "tsx src/scripts/securityAndScenarioTest.ts"
+    "test:security": "tsx src/scripts/securityAndScenarioTest.ts",
+    "test:diagnostics": "tsx src/scripts/geminiDiagnosticsTest.ts"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
