@@ -3,6 +3,7 @@ services:
     name: trace-backend
     runtime: node
     plan: free
+    region: oregon
     rootDir: server
     buildCommand: npm ci --include=dev && npm run build && npm prune --omit=dev
     startCommand: npm start
